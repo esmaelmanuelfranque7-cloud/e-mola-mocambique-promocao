@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayGo - Demonstração eMola</title>
+<style>
+:root{--orange-500:#f97316;--orange-600:#ea580c;--orange-700:#c2410c;--orange-50:#fff7ed;--orange-100:#ffedd5;--slate-50:#f8fafc;--slate-100:#f1f5f9;--slate-200:#e2e8f0;--slate-500:#64748b;--slate-600:#475569;--slate-700:#334155;--slate-800:#1e293b;--red-500:#ef4444;--green-500:#22c55e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--orange-500);min-height:100vh;display:flex;flex-direction:column;align-items:center;color:var(--slate-800)}
+.top-bar{position:sticky;top:0;z-index:10;width:100%;background:linear-gradient(90deg,var(--orange-500),var(--orange-600));padding:10px;text-align:center;font-size:14px;font-weight:700;color:#fff}
+.main-container{width:100%;max-width:460px;padding:24px 16px;margin-top:24px}
+.product-card{background:#fff;border-radius:12px;padding:24px;box-shadow:0 24px 60px -20px rgba(124,45,18,.55);animation:slideUp .4s ease-out}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.product-header{display:flex;gap:16px;margin-bottom:24px}
+.product-image-container{width:64px;height:64px;border-radius:12px;overflow:hidden;flex-shrink:0;background:var(--orange-50);display:grid;place-items:center;font-size:25px}
+.product-image-container img{width:100%;height:100%;object-fit:cover}
+.product-info{flex:1;min-width:0}.product-title-row{display:flex;justify-content:space-between;gap:8px}
+.product-title{font-size:18px;font-weight:700;text-transform:uppercase;line-height:1.2}
+.country-badge{border:1px solid var(--slate-200);border-radius:4px;padding:2px 6px;font-size:10px;color:var(--slate-500);white-space:nowrap}
+.product-price{margin-top:4px;font-size:20px;font-weight:800;color:var(--orange-600)}
+.form-group{margin-bottom:16px}.form-label{display:block;margin-bottom:6px;font-size:12px;font-weight:600;color:var(--slate-600)}
+.input-wrapper{display:flex;overflow:hidden;border:1px solid var(--slate-200);border-radius:8px;background:#fff}
+.input-wrapper:focus-within{border-color:var(--orange-500);box-shadow:0 0 0 1px var(--orange-500)}
+.input-prefix{display:flex;align-items:center;border-right:1px solid var(--slate-200);background:var(--slate-50);padding:0 12px;font-size:14px;font-weight:500;white-space:nowrap}
+.input-field{width:100%;border:0;padding:12px;font-size:16px;outline:none;min-width:0}
+.security-badge{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--orange-50);border:1px solid var(--orange-100);border-radius:8px;padding:10px;margin-bottom:16px;font-size:12px;font-weight:700;color:var(--orange-700)}
+.pay-btn{width:100%;display:flex;justify-content:center;background:linear-gradient(90deg,var(--orange-500),var(--orange-600));color:#fff;border:0;border-radius:12px;padding:16px;font-size:18px;font-weight:700;cursor:pointer}
+.pay-btn:active{transform:scale(.98)}.pay-btn:disabled{opacity:.6;cursor:wait}
+.footer-note{margin-top:24px;text-align:center;color:rgba(255,255,255,.85);font-size:10px;font-weight:700;text-transform:uppercase}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:100;opacity:0;pointer-events:none;transition:opacity .25s;padding:16px}
+.overlay.active{opacity:1;pointer-events:auto}.modal-content{background:#fff;border-radius:16px;padding:28px;text-align:center;max-width:320px;width:100%}
+.success-icon{width:60px;height:60px;background:var(--green-500);border-radius:50%;display:grid;place-items:center;margin:0 auto 16px;color:#fff;font-size:30px}
+.modal-title{font-size:18px;font-weight:700;margin-bottom:8px}.modal-text{font-size:14px;color:var(--slate-600);line-height:1.5}
+.close-btn{margin-top:18px;border:0;border-radius:8px;padding:10px 18px;background:var(--slate-800);color:white;font-weight:600}
+.demo-note{margin-top:14px;text-align:center;font-size:11px;color:var(--slate-500);line-height:1.4}
+@media(max-width:480px){.main-container{padding:16px 12px}.product-card{padding:20px}}
+</style>
+</head>
+<body>
+<div class="top-bar">Demonstração de interface · temporizador <span id="timer">09:00</span></div>
+<main class="main-container">
+<section class="product-card">
+<div class="product-header">
+<div class="product-image-container"><img src="https://placehold.co/64x64/f97316/ffffff?text=eM" alt="Ícone ilustrativo eMola"></div>
+<div class="product-info"><div class="product-title-row"><h1 class="product-title">Txuna e-Mola</h1><span class="country-badge">🇲🇿 MZ</span></div><p class="product-price">3,00 MZN</p></div>
+</div>
+<form id="payment-form">
+<div class="form-group"><label for="telefone" class="form-label">Número eMola (teste)</label>
+<div class="input-wrapper"><span class="input-prefix">🇲🇿 +258</span><input type="tel" id="telefone" name="telefone" required minlength="9" maxlength="9" pattern="[0-9]{9}" inputmode="numeric" autocomplete="off" placeholder="Introduza 9 dígitos" class="input-field"></div></div>
+<div class="security-badge">🔒 Demonstração visual — sem ligação ao serviço e-Mola</div>
+<button type="submit" class="pay-btn" id="submit-btn">Testar interface · 3,00 MZN</button>
+<p class="demo-note">Este formulário não inicia pagamentos, não envia nem guarda o número e não confirma transações.</p>
+</form></section>
+<div class="footer-note">Nunca introduza PIN, palavra-passe ou códigos OTP nesta demonstração.</div>
+</main>
+<div id="status-overlay" class="overlay" role="dialog" aria-modal="true" aria-live="polite"><div class="modal-content" id="modal-body"></div></div>
+<script>
+(() => {
+const form=document.getElementById('payment-form'),phone=document.getElementById('telefone'),button=document.getElementById('submit-btn'),overlay=document.getElementById('status-overlay'),modal=document.getElementById('modal-body'),timer=document.getElementById('timer');
+let seconds=540;
+const tick=()=>{timer.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');if(seconds>0)seconds--;};
+tick();setInterval(tick,1000);
+phone.addEventListener('input',()=>{phone.value=phone.value.replace(/\D/g,'').slice(0,9);});
+function showModal(){modal.innerHTML='<div class="success-icon">✓</div><h2 class="modal-title">Teste concluído</h2><p class="modal-text">A interface está a funcionar. Nenhum pagamento foi solicitado ou efetuado e nenhum número foi enviado ou guardado.</p><button class="close-btn" type="button" id="close-modal">Fechar</button>';overlay.classList.add('active');document.getElementById('close-modal').addEventListener('click',()=>overlay.classList.remove('active'));}
+form.addEventListener('submit',e=>{e.preventDefault();if(!/^\d{9}$/.test(phone.value)){phone.setCustomValidity('Introduza um número com 9 dígitos.');phone.reportValidity();phone.setCustomValidity('');return;}button.disabled=true;button.textContent='A testar…';setTimeout(()=>{button.disabled=false;button.textContent='Testar interface · 3,00 MZN';showModal();},500);});
+overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.classList.remove('active');});
+})();
+</script>
+</body>
+</html>
